@@ -11,3 +11,6 @@ yarn-error.log*
 !.vscode/extensions.json
 .idea/
 .backup-redesign-*/
+*.pem
+*.key
+.env*

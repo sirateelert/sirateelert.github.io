@@ -1,0 +1,20 @@
+# Editor settings for https://app.pagescms.org
+media:
+  - name: resume
+    label: Résumé files
+    input: public/files
+    output: /files
+  - name: photos
+    label: Photos
+    input: public/images
+    output: /images
+content:
+  - name: site
+    label: Résumé and photo
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: resume, label: Résumé (PDF), type: file, required: true, options: { media: resume } }
+      - { name: lastUpdated, label: Last updated (for example Jan 2027), type: string, required: true }
+      - { name: photo, label: Photo (portrait, 4 to 5), type: image, required: true, options: { media: photos } }

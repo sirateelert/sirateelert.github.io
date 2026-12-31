@@ -1,9 +1,19 @@
 ---
-interface Props { title?: string; description?: string }
+import '@fontsource/dm-mono/400.css';
+import '@fontsource/dm-mono/500.css';
+import '@fontsource/dm-sans/400.css';
+import '@fontsource/dm-sans/500.css';
+import '@fontsource/dm-sans/600.css';
+import '@fontsource/dm-sans/700.css';
+import '@fontsource/playfair-display/500.css';
+import '@fontsource/playfair-display/600.css';
+import '@fontsource/playfair-display/500-italic.css';
+interface Props { title?: string; description?: string; noindex?: boolean }
 
 const {
   title = 'Siratee Lertsubthaworn | BAScii @ Chulalongkorn',
   description = 'Portfolio of Siratee Lertsubthaworn, a student in the Bachelor of Arts and Science in Integrated Innovation (BAScii) program at Chulalongkorn School of Integrated Innovation (CSII).',
+  noindex = false,
 } = Astro.props;
 
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -18,7 +28,9 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta name="description" content={description} />
     <meta name="theme-color" content="#EDEFEC" />
     <meta name="color-scheme" content="light dark" />
-    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && !noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1790848665503" />
 
     <meta property="og:type" content="website" />
@@ -27,39 +39,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     {canonical && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
-
-    <script is:inline>
-      (function () {
-        var d = document.documentElement;
-        var ONCE_PER_SESSION = false; // set false to show on every refresh
-
-        var stored = null;
-        try { stored = localStorage.getItem('theme'); } catch (e) {}
-        var dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-        d.setAttribute('data-theme', dark ? 'dark' : 'light');
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', dark ? '#131312' : '#EDEFEC');
-
-        try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
-
-        var skip = false;
-        if (ONCE_PER_SESSION) {
-          try { skip = !!sessionStorage.getItem('sl-seen'); sessionStorage.setItem('sl-seen', '1'); } catch (e) {}
-        }
-        if (skip) { d.classList.add('ready'); return; }
-
-        d.classList.add('is-loading');
-        var go = function () { d.classList.add('fonts-ready'); };
-        var t = setTimeout(go, 1200);
-        var load = document.fonts && document.fonts.load
-          ? document.fonts.load('500 1em "Playfair Display"')
-          : Promise.resolve();
-        load.then(function () { clearTimeout(t); go(); }, function () { clearTimeout(t); go(); });
-      })();
-    </script>
+    <script is:inline src="/scripts/boot.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -74,29 +54,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
       <slot />
     </div>
 
-    <script is:inline>
-      (function () {
-        var d = document.documentElement;
-        var el = document.getElementById('preloader');
-        if (!el) return;
-        if (!d.classList.contains('is-loading')) { el.remove(); return; }
-
-        var done = false;
-        function ready() { d.classList.add('ready'); }
-        function finish() {
-          if (done) return;
-          done = true;
-          el.remove();
-          ready();
-          d.classList.remove('is-loading');
-          if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-        }
-
-        el.addEventListener('animationstart', function (e) { if (e.animationName === 'pl-out') ready(); });
-        el.addEventListener('animationend', function (e) { if (e.animationName === 'pl-out') finish(); });
-        setTimeout(finish, 4000);
-      })();
-    </script>
+    <script is:inline src="/scripts/preloader.js"></script>
   </body>
 </html>
 

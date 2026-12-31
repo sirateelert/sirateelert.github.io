@@ -12,7 +12,7 @@
   const meta = document.querySelector('meta[name="theme-color"]');
   const COLORS = { light: '#EDEFEC', dark: '#131312' } as const;
 
-  function apply(theme) {
+  function apply(theme: 'light' | 'dark') {
     root.dataset.theme = theme;
     btn?.setAttribute('aria-pressed', String(theme === 'dark'));
     meta?.setAttribute('content', COLORS[theme]);

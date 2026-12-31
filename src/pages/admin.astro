@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Edit site | Siratee Lertsubthaworn" description="Owner sign-in." noindex>
+  <main id="main" class="admin">
+    <h1>Edit résumé and photo</h1>
+    <p>Sign in with the GitHub account that owns this site. Other accounts can't save changes.</p>
+    <p><a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer">Sign in to edit ↗</a></p>
+    <p><a href="/">Back to the home page</a></p>
+  </main>
+</BaseLayout>
+<style>
+  .admin { width: min(calc(100% - 32px), 640px); margin: 0 auto; padding: 96px 0; }
+  h1 { font: 500 2rem/1.2 var(--serif); }
+  a { color: var(--accent); }
+</style>

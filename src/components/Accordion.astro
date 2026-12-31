@@ -1,5 +1,5 @@
 ---
-interface Item { title: string; body: string }
+interface Item { title: string; body: string[] }
 interface Props { items: Item[]; name: string; variant?: 'light' | 'dark'; single?: boolean }
 const { items, name, variant = 'light', single = true } = Astro.props;
 ---
@@ -26,7 +26,7 @@ const { items, name, variant = 'light', single = true } = Astro.props;
         aria-labelledby={`${name}-btn-${i}`}
       >
         <div class="acc-inner">
-          <div class="acc-body" set:html={item.body} />
+          <div class="acc-body">{item.body.map((t) => <p>{t}</p>)}</div>
         </div>
       </div>
     </div>
@@ -111,6 +111,8 @@ const { items, name, variant = 'light', single = true } = Astro.props;
     opacity: 0.85;
     line-height: 1.65;
   }
+  .acc-body p { margin: 0 0 1em; }
+  .acc-body p:last-child { margin-bottom: 0; }
   .acc-body :global(a) { color: var(--accent); text-decoration: underline; }
 
   @media (prefers-reduced-motion: reduce) {
