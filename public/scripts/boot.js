@@ -1,6 +1,6 @@
 (function () {
         var d = document.documentElement;
-        var ONCE_PER_SESSION = false; // set false to show on every refresh
+        var ONCE_PER_SESSION = true; // set false to show on every refresh
 
         var stored = null;
         try { stored = localStorage.getItem('theme'); } catch (e) {}

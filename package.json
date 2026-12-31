@@ -13,9 +13,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource/dm-mono": "^6.0.1",
-    "@fontsource/dm-sans": "^6.0.2",
     "@fontsource/playfair-display": "^6.0.2",
+    "@fontsource/source-serif-4": "^6.0.3",
     "astro": "^7.5.5"
   },
   "overrides": {
