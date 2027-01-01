@@ -105,7 +105,7 @@ const email = 'sirateelert@gmail.com';
       if (calm.matches || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
       const id = link.getAttribute('href')!.slice(1);
-      history.replaceState(null, '', id ? `#${id}` : location.pathname);
+      history.replaceState(null, '', location.pathname); // keep #section out of the address so reload starts at the top
       glide(id ? document.getElementById(id) : null);
     });
   });

@@ -11,6 +11,10 @@
 
         try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
 
+        // A reload starts at the top, even if the address still ends in #section.
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (nav && nav.type === 'reload' && location.hash) history.replaceState(null, '', location.pathname + location.search);
+
         var skip = false;
         if (ONCE_PER_SESSION) {
           try { skip = !!sessionStorage.getItem('sl-seen'); sessionStorage.setItem('sl-seen', '1'); } catch (e) {}
