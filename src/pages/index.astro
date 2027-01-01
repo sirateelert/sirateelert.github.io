@@ -38,10 +38,13 @@ const email = 'sirateelert@gmail.com';
           <h2>Résumé</h2>
           <p class="updated">Updated {site.lastUpdated}</p>
         </div>
-        <a class="button solid download" href="/resume.pdf" download="Siratee_Lertsubthaworn_Resume.pdf">
-          Download PDF
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
-        </a>
+        <div class="resume-actions">
+          <a class="button" href="/resume.pdf" target="_blank" rel="noopener noreferrer">Open résumé</a>
+          <a class="button solid download" href="/resume.pdf" download="Siratee_Lertsubthaworn_Resume.pdf">
+            Download PDF
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
+          </a>
+        </div>
       </div>
       <iframe class="resume-preview" src="/resume.pdf#view=FitH" title="Résumé preview" loading="lazy"></iframe>
     </section>
@@ -59,6 +62,7 @@ const email = 'sirateelert@gmail.com';
         <li><a href="https://www.linkedin.com/in/sirateelertsubthaworn/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         <li><a href="https://github.com/sirateelert" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         <li><a href="https://line.me/ti/p/9r_MXUX_H2" target="_blank" rel="noopener noreferrer">LINE</a></li>
+        <li><a href="https://wa.me/66994528880" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
       </ul>
       <p class="colophon">© {new Date().getFullYear()} Siratee Lertsubthaworn <a href="/privacy/">Privacy Policy</a> <a href="/terms/">Terms &amp; Conditions</a></p>
     </div>
@@ -175,7 +179,8 @@ const email = 'sirateelert@gmail.com';
   .resume { padding-block: 56px 72px; border-top: 1px solid var(--border); }
   .resume-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
   .updated { font: 400 0.8rem var(--mono); color: var(--muted); margin: 6px 0 0; }
-  .download { width: 100%; }
+  .resume-actions { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; }
+  .resume-actions .button { flex: 1 1 140px; }
   .resume-preview { display: none; width: 100%; height: 720px; margin-top: 28px; border: 1px solid var(--border); }
   @media (min-width: 900px) and (hover: hover) { .resume-preview { display: block; } }
 
@@ -193,7 +198,7 @@ const email = 'sirateelert@gmail.com';
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   #page-end { height: 1px; margin-top: -1px; }
 
-  @media (min-width: 640px) { .download { width: auto; } }
+  @media (min-width: 640px) { .resume-actions { width: auto; } .resume-actions .button { flex: none; } }
   @media (min-width: 760px) {
     .hero { grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; padding-block: 96px; }
   }
