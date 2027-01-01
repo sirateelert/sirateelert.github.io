@@ -1,102 +1,51 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-const site = { name: 'Siratee Lertsubthaworn', location: 'Bangkok, Thailand', email: 'sirateelert@gmail.com' };
 ---
 
 <BaseLayout
   title="Terms & Conditions | Siratee Lertsubthaworn"
-  description="Terms & Conditions governing use of sirateelert.github.io, including disclaimers on informational content and AI-assisted material."
+  description="Terms & Conditions governing use of sirateelert.github.io."
 >
 
   <LegalPage>
     <h1>Terms &amp; Conditions</h1>
-    <p>Last updated: 31 December 2026</p>
+    <p>Last updated: 1 January 2027</p>
 
     <article aria-label="Terms and Conditions">
-      <h2>1. Acceptance of Terms</h2>
-      <p>
-        By accessing or using sirateelert.github.io (the &ldquo;Site&rdquo;), you agree to these Terms &amp;
-        Conditions. If you do not agree, please do not use the Site.
-      </p>
+      <h2>Using this site</h2>
+      <p>By using sirateelert.github.io, you agree to these terms. If you don't agree, please don't use it.</p>
 
-      <h2>2. Purpose and Nature of Content</h2>
-      <p>
-        The Site is a personal academic and professional portfolio of {site.name}. Content is provided
-        for general informational purposes only and may be updated, corrected or removed at any time without
-        notice.
-      </p>
+      <h2>What's here</h2>
+      <p>This is my personal academic and professional portfolio. It's for general information, and I may change or remove anything without notice.</p>
 
-      <h2>3. No Professional or Legal Advice</h2>
-      <p>
-        Nothing on the Site constitutes professional, financial, engineering or legal advice, and no
-        professional, advisory or client relationship is created by your use of the Site or by contacting the
-        author. You should obtain advice from a suitably qualified professional before acting on any material
-        found here.
-      </p>
+      <h2>Not advice</h2>
+      <p>Nothing here is professional, financial, engineering or legal advice. Using the site or contacting me doesn't create a client or advisory relationship. Get qualified advice before acting on anything you read here.</p>
 
-      <h2>4. Generative AI and Experimental Material</h2>
-      <p>
-        Certain projects, prototypes, code or drafts may have been produced with the assistance of generative AI
-        tools. Such material is experimental, generated rapidly, and requires rigorous human verification before
-        any production or operational use.
-      </p>
+      <h2>Ownership</h2>
+      <p>Unless stated otherwise, the text, design and original material are © Siratee Lertsubthaworn, all rights reserved. Other names and logos, including those of universities, organisations and employers, belong to their owners. Mentioning them doesn't mean they endorse me.</p>
 
-      <h2>5. Intellectual Property</h2>
-      <p>
-        Unless otherwise stated, the text, design and original materials on the Site are &copy;
-        {new Date().getFullYear()} {site.name}, all rights reserved. Names, marks and logos of third
-        parties, including universities, organisations and employers, belong to their respective owners and are
-        used for identification only, without implying endorsement.
-      </p>
-
-      <h2>6. Acceptable Use</h2>
-      <p>You agree not to:</p>
+      <h2>Please don't</h2>
       <ul>
-        <li>interfere with, disrupt or attempt unauthorised access to the Site or its hosting infrastructure;</li>
-        <li>scrape or reproduce substantial portions of the Site for commercial purposes without permission; or</li>
-        <li>use the Site for any unlawful purpose or in a way that infringes the rights of others.</li>
+        <li>disrupt the site or its hosting, or try to get unauthorised access</li>
+        <li>copy large parts of it for commercial use without my permission</li>
+        <li>use it unlawfully or in a way that infringes other people's rights</li>
       </ul>
 
-      <h2>7. External Links</h2>
-      <p>
-        The Site may link to third-party websites. The author does not control and is not responsible for the
-        content, availability or privacy practices of those sites.
-      </p>
+      <h2>Links to other sites</h2>
+      <p>I don't control other websites and I'm not responsible for their content, availability or privacy practices.</p>
 
-      <h2>8. Disclaimer of Warranties</h2>
-      <p>
-        To the extent permitted by applicable law, the Site and its content are provided &ldquo;as is&rdquo; and
-        &ldquo;as available&rdquo;, without warranties of any kind, express or implied, including accuracy,
-        completeness, fitness for a particular purpose and non-infringement.
-      </p>
+      <h2>No warranties</h2>
+      <p>As far as the law allows, the site is provided &quot;as is&quot; and &quot;as available&quot;, with no express or implied warranties, including of accuracy, completeness, fitness for a particular purpose or non-infringement.</p>
 
-      <h2>9. Limitation of Liability</h2>
-      <p>
-        To the extent permitted by applicable law, the author shall not be liable for any direct, indirect,
-        incidental or consequential loss arising from your use of, or reliance on, the Site or any content on it,
-        including AI-assisted material. Nothing in these Terms excludes liability that cannot be excluded under
-        applicable law.
-      </p>
+      <h2>Liability</h2>
+      <p>As far as the law allows, I'm not liable for any direct, indirect, incidental or consequential loss from using or relying on the site. Nothing here limits liability that the law doesn't allow me to limit.</p>
 
-      <h2>10. Governing Law</h2>
-      <p>
-        These Terms are governed by the laws of the Kingdom of Thailand, and any dispute shall be subject to the
-        jurisdiction of the competent courts of Thailand.
-      </p>
+      <h2>Law and disputes</h2>
+      <p>Thai law applies, and the Thai courts have jurisdiction.</p>
 
-      <h2>11. Changes to These Terms</h2>
-      <p>
-        These Terms may be revised from time to time. Continued use of the Site after a revision constitutes
-        acceptance of the updated Terms. The date of the latest revision appears at the top of this page.
-      </p>
-
-      <h2>12. Contact</h2>
-      <p>
-        Questions about these Terms may be sent to
-        <a href={`mailto:${site.email}`}>{site.email}</a>. See also the
-        <a href="/privacy/">Privacy Policy</a>.
-      </p>
+      <h2>Changes and contact</h2>
+      <p>I may revise these terms and will change the date above when I do. Continuing to use the site means you accept the new version. Questions: <a href="mailto:sirateelert@gmail.com">sirateelert@gmail.com</a>. See also the <a href="/privacy/">Privacy Policy</a>.</p>
     </article>
 
     <p>
