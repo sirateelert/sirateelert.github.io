@@ -38,7 +38,7 @@ const email = 'sirateelert@gmail.com';
           <h2>Résumé</h2>
           <p class="updated">Updated {site.lastUpdated}</p>
         </div>
-        <a class="button solid download" href="/resume.pdf" download>
+        <a class="button solid download" href="/resume.pdf" download="Siratee_Lertsubthaworn_Resume.pdf">
           Download PDF
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></svg>
         </a>
@@ -67,6 +67,45 @@ const email = 'sirateelert@gmail.com';
 </BaseLayout>
 
 <script>
+  // Glide to in-page targets: starts gently, ends gently, and stops if the visitor takes over.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const ease = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
+  let frame = 0;
+  const stop = () => cancelAnimationFrame(frame);
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) => window.addEventListener(type, stop, { passive: true }));
+
+  function glide(target: HTMLElement | null) {
+    stop();
+    const from = window.scrollY;
+    const offset = target ? parseFloat(getComputedStyle(target).scrollMarginTop) || 0 : 0;
+    const top = target ? target.getBoundingClientRect().top + from - offset : 0;
+    const to = Math.max(0, Math.min(top, document.documentElement.scrollHeight - window.innerHeight));
+    const duration = Math.min(1400, Math.max(900, 700 + Math.abs(to - from) * 0.4));
+    let start = 0;
+    const step = (now: number) => {
+      start ||= now;
+      const t = Math.min(1, (now - start) / duration);
+      window.scrollTo({ top: from + (to - from) * ease(t), behavior: 'instant' });
+      if (t < 1) frame = requestAnimationFrame(step);
+      else if (target) {
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      }
+    };
+    frame = requestAnimationFrame(step);
+  }
+
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]:not(.skip-link)').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      // Reduced motion and modified clicks keep the browser's normal instant jump.
+      if (calm.matches || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const id = link.getAttribute('href')!.slice(1);
+      history.replaceState(null, '', id ? `#${id}` : location.pathname);
+      glide(id ? document.getElementById(id) : null);
+    });
+  });
+
   const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]'));
   const byId = new Map(links.map((l) => [l.hash.slice(1), l]));
   const setActive = (id: string) =>
@@ -103,6 +142,7 @@ const email = 'sirateelert@gmail.com';
 </script>
 
 <style>
+  [tabindex="-1"]:focus { outline: none; }
   .page-width { width: min(calc(100% - 40px), 960px); margin-inline: auto; }
   .nav { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--border); }
   .nav-inner { display: flex; justify-content: space-between; align-items: center; padding-block: 8px; }

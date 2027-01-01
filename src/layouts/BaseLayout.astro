@@ -99,7 +99,6 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
 
   *, *::before, *::after { box-sizing: border-box; }
   html { background: var(--bg); scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; }
-  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body {
     margin: 0; background: var(--bg); color: var(--text);
     font: 16px/1.65 var(--sans);
